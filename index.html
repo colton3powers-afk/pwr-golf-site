@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="PWR Golf Co. is a family-owned golf shop in St. Augustine, FL. New and used clubs, launch-monitor fittings, repairs, and trade-ins.">
+  <link rel="stylesheet" href="styles.css">
   <title>PWR Golf Co. — Golf Clubs, Fittings &amp; Repairs in St. Augustine, FL</title>
 </head>
 <body>
 
   <!-- Site header: brand + primary navigation (shared across all pages) -->
-  <header>
-    <p><a href="index.html">PWR Golf Co.</a></p>
+  <header class="site-header">
+    <p><a href="index.html" class="brand">PWR Golf Co.</a></p>
     <nav aria-label="Primary">
       <ul>
         <li><a href="index.html" aria-current="page">Home</a></li>
@@ -27,17 +28,17 @@
         <li><a href="contact.html">Contact &amp; Hours</a></li>
       </ul>
     </nav>
-    <p><a href="tel:+19045550147">(904) 555-0147</a></p>
+    <p><a href="tel:+19045550147" class="phone">(904) 555-0147</a></p>
   </header>
 
   <!-- Main content: unique to the Home page. Sections map 1:1 to the Home wireframe. -->
   <main>
 
     <!-- Section 1: Hero -->
-    <section aria-labelledby="hero-heading">
+    <section class="hero" aria-labelledby="hero-heading">
       <h1 id="hero-heading">Golf clubs. Fittings. Repairs. No nonsense.</h1>
       <p>Placeholder intro: PWR Golf Co. is a family-owned golf shop in St. Augustine, Florida. We buy, sell, build, and fit golf clubs, and we are obsessive about it.</p>
-      <p>
+      <p class="cta">
         <a href="shop.html">Shop clubs</a>
         <a href="services.html#fittings">Book a fitting</a>
       </p>
@@ -47,7 +48,7 @@
     <!-- Section 2: What we do -->
     <section aria-labelledby="services-heading">
       <h2 id="services-heading">What we do</h2>
-      <ul>
+      <ul class="card-grid">
         <li>
           <h3>Buy &amp; sell clubs</h3>
           <p>Placeholder: new clubs, honestly graded used clubs, shafts and grips, and the PWR Finds rack.</p>
@@ -70,7 +71,7 @@
     <section aria-labelledby="featured-heading">
       <h2 id="featured-heading">Fresh on the rack</h2>
       <p>Placeholder: four recently graded used clubs pulled from the Used Clubs inventory.</p>
-      <ul>
+      <ul class="card-grid">
         <li>
           <img src="images/club-placeholder.jpg" alt="Placeholder photo of a used driver" width="400" height="300">
           <h3>Placeholder driver</h3>
@@ -98,7 +99,7 @@
     <!-- Section 4: Why PWR (trust strip) -->
     <section aria-labelledby="why-heading">
       <h2 id="why-heading">Why golfers shop here</h2>
-      <ul>
+      <ul class="trust">
         <li>Honest ten-point grading with photos of every individual club.</li>
         <li>Trade-ins pay 20% more when you take store credit.</li>
         <li>Free local pickup and regrips while you wait.</li>
@@ -132,7 +133,7 @@
   </main>
 
   <!-- Site footer: address, footer nav, condensed hours, copyright (shared across all pages) -->
-  <footer>
+  <footer class="site-footer">
     <p>PWR Golf Co. · 1140 Industry Loop, Unit C, St. Augustine, FL 32084</p>
     <nav aria-label="Footer">
       <ul>

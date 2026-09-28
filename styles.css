@@ -1,0 +1,302 @@
+/* ==========================================================
+   PWR Golf Co. — styles.css
+   Homework 3: external stylesheet for the capstone home page.
+   Sections: reset → palette → type scale → layout/spacing → components
+   ========================================================== */
+
+/* ---------- 1. Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---------- 2. Color palette (custom properties) ----------
+   Contrast checked (WCAG 2.x, normal text needs 4.5:1):
+   --ink   on --paper      = 15.97:1
+   --ink   on --card       = 17.40:1
+   --brand on --paper      =  8.89:1  (headings, links, nav hover)
+   --brand on --card       =  9.69:1
+   --muted on --paper      =  7.76:1
+   --paper on --brand      =  8.89:1  (header, nav, buttons)
+   --paper on --brand-dark = 12.65:1  (button hover)
+   --paper on --ink        = 15.97:1  (footer)
+   ----------------------------------------------------------- */
+:root {
+  --brand: #1f4d33;       /* jaguar green — headers, buttons, links */
+  --brand-dark: #14331f;  /* hover state, footer */
+  --ink: #1a1a1a;         /* body text */
+  --muted: #4d4d4d;       /* secondary text (hours, captions) */
+  --paper: #f7f5f0;       /* page background */
+  --card: #ffffff;        /* cards / raised surfaces */
+  --line: #d9d4c7;        /* borders */
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 2rem;
+  --space-4: 4rem;
+  --measure: 65ch;        /* readable line length for running text */
+}
+
+/* ---------- 3. Typographic scale ---------- */
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  font-size: 1.125rem;    /* 18px base */
+  line-height: 1.55;
+  color: var(--ink);
+  background-color: var(--paper);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 var(--space-2);
+  color: var(--brand);
+}
+
+h1 {
+  font-size: 2.75rem;     /* 44px */
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.75rem;     /* 28px */
+  margin-top: 0;
+}
+
+h3 {
+  font-size: 1.125rem;    /* 18px, bold weight differentiates it */
+}
+
+p {
+  margin: 0 0 var(--space-2);
+}
+
+a {
+  color: var(--brand);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--brand-dark);
+}
+
+/* ---------- 4. Layout & spacing ---------- */
+
+/* Header: dark bar with brand + nav */
+.site-header {
+  background-color: var(--brand);
+  color: var(--paper);
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.site-header p {
+  margin: 0;
+}
+
+.brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.site-header .phone {
+  margin-left: auto;
+  color: var(--paper);
+  font-weight: 700;
+}
+
+/* Main content: readable measure, generous vertical rhythm */
+main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-2);
+}
+
+main > section {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+main > section:last-child {
+  border-bottom: 0;
+}
+
+main p,
+main li,
+main address,
+main dl {
+  max-width: var(--measure);
+}
+
+/* Hero */
+.hero h1 {
+  max-width: 20ch;
+}
+
+.hero .cta a {
+  display: inline-block;
+  margin: 0 var(--space-1) var(--space-1) 0;
+  padding: 0.65em 1.25em;
+  background-color: var(--brand);
+  color: var(--paper);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.hero .cta a:hover,
+.hero .cta a:focus-visible {
+  background-color: var(--brand-dark);
+}
+
+.hero img {
+  margin-top: var(--space-2);
+  max-height: 22rem;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+/* Card grids (What we do, Fresh on the rack) */
+.card-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-2);
+}
+
+.card-grid li {
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: var(--space-2);
+  max-width: none;
+}
+
+.card-grid h3 {
+  margin-bottom: var(--space-1);
+}
+
+.card-grid p:last-of-type {
+  margin-bottom: var(--space-1);
+}
+
+.card-grid img {
+  border-radius: 4px;
+  margin-bottom: var(--space-1);
+}
+
+/* Trust strip */
+.trust {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.trust li {
+  flex: 1 1 14rem;
+  padding: var(--space-2);
+  border-left: 4px solid var(--brand);
+  background-color: var(--card);
+  font-weight: 700;
+}
+
+/* Hours */
+address {
+  font-style: normal;
+  margin-bottom: var(--space-2);
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-1) var(--space-3);
+  margin: 0 0 var(--space-2);
+}
+
+dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ---------- 5. Navigation (element + descendant + pseudo-class) ---------- */
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+/* Hide the nested Shop submenu visually until Milestone 2 adds a dropdown */
+nav ul ul {
+  display: none;
+}
+
+nav a {
+  display: inline-block;
+  padding: 0.4em 0.75em;
+  color: var(--paper);
+  text-decoration: none;
+  border-radius: 4px;
+  border: 2px solid transparent;
+}
+
+nav a:hover {
+  background-color: var(--paper);
+  color: var(--brand);
+}
+
+nav a:focus-visible {
+  outline: none;
+  border-color: var(--paper);
+  background-color: var(--paper);
+  color: var(--brand);
+}
+
+nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+/* ---------- 6. Footer ---------- */
+.site-footer {
+  background-color: var(--ink);
+  color: var(--paper);
+  padding: var(--space-3) var(--space-3);
+  margin-top: var(--space-4);
+  font-size: 0.95rem;
+}
+
+.site-footer p {
+  margin: 0 0 var(--space-1);
+}
+
+.site-footer nav ul {
+  margin: var(--space-1) 0 var(--space-2);
+}
