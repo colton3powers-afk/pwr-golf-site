@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact PWR Golf Co. in St. Augustine, FL. Store hours, address, phone, and a form to ask about a club, book a fitting, or get a trade-in quote.">
+  <link rel="stylesheet" href="styles.css">
+  <title>Contact &amp; Hours — PWR Golf Co.</title>
+</head>
+<body>
+
+  <!-- Site header: brand + primary navigation (shared across all pages) -->
+  <header class="site-header">
+    <p><a href="index.html" class="brand">PWR Golf Co.</a></p>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li>
+          <a href="shop.html">Shop</a>
+          <ul>
+            <li><a href="used-clubs.html">Used Clubs</a></li>
+            <li><a href="pwr-finds.html">PWR Finds</a></li>
+          </ul>
+        </li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="trade-in.html">Trade-In</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" aria-current="page">Contact &amp; Hours</a></li>
+      </ul>
+    </nav>
+    <p><a href="tel:+19045550147" class="phone">(904) 555-0147</a></p>
+  </header>
+
+  <main>
+
+    <!-- Section 1: Hours and location -->
+    <section class="contact-info" aria-labelledby="visit-heading">
+      <h1 id="visit-heading">Contact &amp; Hours</h1>
+      <p>Fastest answer is a phone call during store hours. For anything else, the form below goes straight to the shop inbox and we reply within one business day.</p>
+
+      <div class="info-grid">
+        <div>
+          <h2>Find us</h2>
+          <address>
+            1140 Industry Loop, Unit C<br>
+            St. Augustine, FL 32084<br>
+            <a href="tel:+19045550147">(904) 555-0147</a><br>
+            <a href="mailto:shop@pwrgolf.co">shop@pwrgolf.co</a>
+          </address>
+          <p>Look for the jaguar on the door. Free parking in front of Unit C.</p>
+        </div>
+        <div>
+          <h2>Hours</h2>
+          <dl>
+            <dt>Monday – Wednesday</dt>
+            <dd>10 AM – 6 PM</dd>
+            <dt>Thursday – Friday</dt>
+            <dd>10 AM – 7 PM</dd>
+            <dt>Saturday</dt>
+            <dd>9 AM – 5 PM</dd>
+            <dt>Sunday</dt>
+            <dd>Closed</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Contact form -->
+    <section class="contact-form" aria-labelledby="form-heading">
+      <h2 id="form-heading">Send us a message</h2>
+      <p id="form-intro">Fields marked <span class="req" aria-hidden="true">*</span><span class="visually-hidden">required</span> are required.</p>
+
+      <form method="post" action="https://formspree.io/f/YOUR-FORM-ID" aria-describedby="form-intro">
+
+        <!-- Group 1: who you are -->
+        <fieldset>
+          <legend>Your details</legend>
+
+          <div class="field">
+            <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" autocomplete="name" required minlength="2" aria-describedby="name-hint">
+            <p class="hint" id="name-hint">First and last name, so we know who to ask for when you come in.</p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-hint">
+            <p class="hint" id="email-hint">We reply here. Format: name@example.com</p>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel"
+                   pattern="\(?[0-9]{3}\)?[ .\-]?[0-9]{3}[ .\-]?[0-9]{4}"
+                   title="10-digit US phone number, for example (904) 555-0147"
+                   aria-describedby="phone-hint">
+            <p class="hint" id="phone-hint">Optional. 10 digits, for example (904) 555-0147. We only call if you ask us to.</p>
+          </div>
+
+          <div class="field">
+            <label for="zip">ZIP code</label>
+            <input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric"
+                   pattern="[0-9]{5}" maxlength="5"
+                   title="5-digit ZIP code"
+                   aria-describedby="zip-hint">
+            <p class="hint" id="zip-hint">Optional. 5 digits. Helps us tell you whether you qualify for free local pickup.</p>
+          </div>
+        </fieldset>
+
+        <!-- Group 2: what it's about -->
+        <fieldset>
+          <legend>What can we help with?</legend>
+
+          <div class="field">
+            <label for="topic">Topic <span class="req" aria-hidden="true">*</span></label>
+            <select id="topic" name="topic" required aria-describedby="topic-hint">
+              <option value="">Choose one…</option>
+              <option value="club">Question about a club in stock</option>
+              <option value="fitting">Book a fitting</option>
+              <option value="repair">Repair or regrip</option>
+              <option value="trade">Trade-in quote</option>
+              <option value="other">Something else</option>
+            </select>
+            <p class="hint" id="topic-hint">Picking the right topic sends your message to the right person: Colton for fittings, Pat for repairs, Nate for trade-ins.</p>
+          </div>
+
+          <fieldset class="choice-group">
+            <legend>How should we reply? <span class="req" aria-hidden="true">*</span></legend>
+            <div class="choice">
+              <input type="radio" id="reply-email" name="reply" value="email" required checked>
+              <label for="reply-email">Email</label>
+            </div>
+            <div class="choice">
+              <input type="radio" id="reply-phone" name="reply" value="phone">
+              <label for="reply-phone">Phone call</label>
+            </div>
+            <div class="choice">
+              <input type="radio" id="reply-text" name="reply" value="text">
+              <label for="reply-text">Text message</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="choice-group">
+            <legend>I'm interested in (optional)</legend>
+            <div class="choice">
+              <input type="checkbox" id="int-used" name="interests" value="used">
+              <label for="int-used">Used club alerts</label>
+            </div>
+            <div class="choice">
+              <input type="checkbox" id="int-finds" name="interests" value="finds">
+              <label for="int-finds">PWR Finds restocks</label>
+            </div>
+            <div class="choice">
+              <input type="checkbox" id="int-lounge" name="interests" value="lounge">
+              <label for="int-lounge">PWR Lounge sim-bay events</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="6" required minlength="10" maxlength="1000" aria-describedby="message-hint"></textarea>
+            <p class="hint" id="message-hint">10 to 1,000 characters. If it's about a specific club, include the brand, model, and the grade shown on the tag.</p>
+          </div>
+        </fieldset>
+
+        <p class="form-actions">
+          <button type="submit">Send message</button>
+          <button type="reset" class="secondary">Clear form</button>
+        </p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Site footer (shared across all pages) -->
+  <footer class="site-footer">
+    <p>PWR Golf Co. · 1140 Industry Loop, Unit C, St. Augustine, FL 32084</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="trade-in.html">Trade-In</a></li>
+        <li><a href="contact.html">Contact &amp; Hours</a></li>
+      </ul>
+    </nav>
+    <p>Mon–Wed 10–6 · Thu–Fri 10–7 · Sat 9–5 · Sun closed</p>
+    <p>&copy; 2026 PWR Golf Co. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

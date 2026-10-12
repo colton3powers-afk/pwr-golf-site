@@ -1,0 +1,38 @@
+TAB ORDER:
+  a        None     index.html             label=None                           focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  a        None     index.html             label=None                           focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  a        None     shop.html              label=None                           focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  a        None     services.html          label=None                           focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  a        None     trade-in.html          label=None                           focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  a        None     about.html             label=None                           focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  a        None     contact.html           label=None                           focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  a        None     tel:+19045550147       label=None                           focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  a        None     tel:+19045550147       label=None                           focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  a        None     mailto:shop@pwrgolf.co label=None                           focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  input    text     name                   label=Full name *                    focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  input    email    email                  label=Email *                        focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  input    tel      phone                  label=Phone                          focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  input    text     zip                    label=ZIP code                       focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  select   select-one topic                  label=Topic *                        focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  input    radio    reply-email            label=Email                          focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  input    checkbox int-used               label=Used club alerts               focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  input    checkbox int-finds              label=PWR Finds restocks             focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  input    checkbox int-lounge             label=PWR Lounge sim-bay events      focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  textarea textarea message                label=Message *                      focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  button   submit   Send message           label=None                           focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  button   reset    Clear form             label=None                           focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  a        None     shop.html              label=None                           focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  a        None     trade-in.html          label=None                           focus-visible=True outline=solid 3px rgb(26, 26, 26)
+  a        None     contact.html           label=None                           focus-visible=True outline=solid 3px rgb(26, 26, 26)
+
+12 form controls reached by Tab; all focus-visible: True
+controls missing a label: []
+unlabeled controls (static): []
+aria-describedby targets resolve: [['FORM', True], ['name', True], ['email', True], ['phone', True], ['zip', True], ['topic', True], ['message', True]]
+invalid after empty submit attempt: ['', 'name', 'email', '', 'topic', 'message'] | still on page: True
+bad phone '12345' flagged by pattern: True
+form state after keyboard fill: {'valid': True, 'topic': 'fitting', 'reply': 'phone', 'interests': ['used']}
+focused before Enter: button Send message
+POST intercepted: POST https://formspree.io/f/YOUR-FORM-ID
+POST body: name=Colton+Powers&email=colton%40example.com&phone=%28904%29+555-0147&zip=32084&topic=fitting&reply=phone&interests=used&message=Looking+to+book+a+driver+fitting+next+Saturday+morning.
+console: none
