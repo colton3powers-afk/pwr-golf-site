@@ -1,10 +1,53 @@
 /* ==========================================================
-   PWR Golf Co. — styles.css
-   Homework 3: external stylesheet for the capstone home page.
-   Sections: reset → palette → type scale → layout/spacing → components
+   PWR Golf Co. — css/styles.css
+   The single stylesheet for every page of the site.
+
+   Order:   1 tokens → 2 reset → 3 type → 4 shared chrome (header,
+            nav, footer) → 5 layout primitives → 6 components →
+            7 forms & focus → 8 breakpoints (mobile-first, min-width)
+
+   Base rules assume a phone. Two media queries upgrade the layout:
+     40rem (640px)  nav becomes a row, grids go to 2 columns,
+                    split sections go side-by-side
+     64rem (1024px) card grids go to 3–4 columns, hero goes
+                    side-by-side, type steps up one notch
    ========================================================== */
 
-/* ---------- 1. Reset ---------- */
+/* ---------- 1. Design tokens ----------
+   Contrast (WCAG 2.x, 4.5:1 required for normal text):
+   --ink   on --paper 15.97:1   --paper on --brand       8.89:1
+   --ink   on --card  17.40:1   --paper on --brand-dark 12.65:1
+   --brand on --paper  8.89:1   --paper on --ink        15.97:1
+   --muted on --paper  7.76:1   --error on --card        7.47:1
+   ---------------------------------------- */
+:root {
+  --brand: #1f4d33;       /* jaguar green: header, buttons, headings */
+  --brand-dark: #14331f;  /* hover / footer accents */
+  --ink: #1a1a1a;         /* body text, footer background */
+  --muted: #4d4d4d;       /* secondary text */
+  --paper: #f7f5f0;       /* page background */
+  --card: #ffffff;        /* raised surfaces */
+  --line: #d9d4c7;        /* borders, rules */
+  --gold: #b88a1e;        /* PWR Finds accent (decorative only) */
+  --error: #a1261d;       /* form errors */
+
+  --font: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  --fs-base: 1.0625rem;   /* 17px on phones, 18px at 64rem */
+  --fs-h1: 2rem;          /* 32px → 2.75rem at 64rem */
+  --fs-h2: 1.5rem;        /* 24px → 1.75rem at 64rem */
+  --fs-h3: 1.125rem;      /* 18px */
+  --fs-small: 0.9rem;
+  --lh: 1.55;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 2rem;
+  --space-4: 4rem;
+  --measure: 65ch;        /* readable line length */
+  --radius: 6px;
+}
+
+/* ---------- 2. Reset ---------- */
 *,
 *::before,
 *::after {
@@ -21,38 +64,18 @@ img {
   display: block;
 }
 
-/* ---------- 2. Color palette (custom properties) ----------
-   Contrast checked (WCAG 2.x, normal text needs 4.5:1):
-   --ink   on --paper      = 15.97:1
-   --ink   on --card       = 17.40:1
-   --brand on --paper      =  8.89:1  (headings, links, nav hover)
-   --brand on --card       =  9.69:1
-   --muted on --paper      =  7.76:1
-   --paper on --brand      =  8.89:1  (header, nav, buttons)
-   --paper on --brand-dark = 12.65:1  (button hover)
-   --paper on --ink        = 15.97:1  (footer)
-   ----------------------------------------------------------- */
-:root {
-  --brand: #1f4d33;       /* jaguar green — headers, buttons, links */
-  --brand-dark: #14331f;  /* hover state, footer */
-  --ink: #1a1a1a;         /* body text */
-  --muted: #4d4d4d;       /* secondary text (hours, captions) */
-  --paper: #f7f5f0;       /* page background */
-  --card: #ffffff;        /* cards / raised surfaces */
-  --line: #d9d4c7;        /* borders */
-
-  --space-1: 0.5rem;
-  --space-2: 1rem;
-  --space-3: 2rem;
-  --space-4: 4rem;
-  --measure: 65ch;        /* readable line length for running text */
+ul[class],
+ol[class] {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-/* ---------- 3. Typographic scale ---------- */
+/* ---------- 3. Typography ---------- */
 body {
-  font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
-  font-size: 1.125rem;    /* 18px base */
-  line-height: 1.55;
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  line-height: var(--lh);
   color: var(--ink);
   background-color: var(--paper);
 }
@@ -65,21 +88,14 @@ h3 {
   color: var(--brand);
 }
 
-h1 {
-  font-size: 2.75rem;     /* 44px */
-  letter-spacing: -0.01em;
-}
+h1 { font-size: var(--fs-h1); letter-spacing: -0.01em; }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
 
-h2 {
-  font-size: 1.75rem;     /* 28px */
-  margin-top: 0;
-}
-
-h3 {
-  font-size: 1.125rem;    /* 18px, bold weight differentiates it */
-}
-
-p {
+p,
+ul,
+ol,
+dl {
   margin: 0 0 var(--space-2);
 }
 
@@ -92,37 +108,122 @@ a:hover {
   color: var(--brand-dark);
 }
 
-/* ---------- 4. Layout & spacing ---------- */
+address {
+  font-style: normal;
+  margin-bottom: var(--space-2);
+}
 
-/* Header: dark bar with brand + nav */
+/* ---------- 4. Shared chrome: header, nav, footer ----------
+   Mobile base: brand on top, nav stacked beneath, phone at the end. */
 .site-header {
   background-color: var(--brand);
   color: var(--paper);
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-2);
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-3);
-}
-
-.site-header p {
-  margin: 0;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
 .brand {
-  font-size: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.35rem;
   font-weight: 700;
   color: var(--paper);
   text-decoration: none;
 }
 
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.5em 0.75em;
+  color: var(--paper);
+  text-decoration: none;
+  border-radius: 4px;
+  border: 2px solid transparent;
+}
+
+.nav-list a:hover {
+  background-color: var(--paper);
+  color: var(--brand);
+}
+
+.nav-list a:focus-visible {
+  border-color: var(--paper);
+  background-color: var(--paper);
+  color: var(--brand);
+}
+
+/* Current page: highlighted pill + underline so it reads without color */
+.nav-list a[aria-current="page"] {
+  background-color: var(--brand-dark);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  font-weight: 700;
+}
+
 .site-header .phone {
-  margin-left: auto;
   color: var(--paper);
   font-weight: 700;
 }
 
-/* Main content: readable measure, generous vertical rhythm */
+.site-footer {
+  background-color: var(--ink);
+  color: var(--paper);
+  padding: var(--space-3) var(--space-2);
+  margin-top: var(--space-4);
+  font-size: var(--fs-small);
+}
+
+.site-footer a {
+  color: var(--paper);
+}
+
+.site-footer a:hover {
+  color: var(--line);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  max-width: 72rem;
+  margin: 0 auto var(--space-2);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.site-footer nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+}
+
+.copyright {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--muted);
+  color: var(--line);
+}
+
+/* ---------- 5. Layout primitives ---------- */
 main {
   max-width: 72rem;
   margin: 0 auto;
@@ -134,194 +235,264 @@ main > section {
   border-bottom: 1px solid var(--line);
 }
 
+main > section:first-child {
+  padding-top: 0;
+}
+
 main > section:last-child {
   border-bottom: 0;
 }
 
+/* Running text keeps a readable measure; grids opt out */
 main p,
 main li,
-main address,
-main dl {
+main dl,
+main address {
   max-width: var(--measure);
 }
 
-/* Hero */
-.hero h1 {
-  max-width: 20ch;
+.card-grid,
+.split,
+.visit,
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
 }
 
-.hero .cta a {
+.split {
+  align-items: start;
+}
+
+.side-icon {
+  width: 7rem;
+  justify-self: start;
+}
+
+img.wide {
+  margin: var(--space-2) 0;
+  border-radius: var(--radius);
+}
+
+/* ---------- 6. Components ---------- */
+
+/* Buttons (links styled as buttons + real buttons share this) */
+.button,
+button {
   display: inline-block;
-  margin: 0 var(--space-1) var(--space-1) 0;
-  padding: 0.65em 1.25em;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.65em 1.3em;
+  border-radius: 4px;
+  border: 2px solid var(--brand);
   background-color: var(--brand);
   color: var(--paper);
-  font-weight: 700;
   text-decoration: none;
-  border-radius: 4px;
+  cursor: pointer;
 }
 
-.hero .cta a:hover,
-.hero .cta a:focus-visible {
+.button:hover,
+button:hover {
   background-color: var(--brand-dark);
+  border-color: var(--brand-dark);
+  color: var(--paper);
 }
 
-.hero img {
-  margin-top: var(--space-2);
-  max-height: 22rem;
-  width: 100%;
-  object-fit: cover;
-  border-radius: 6px;
-  border: 1px solid var(--line);
+.button.secondary,
+button.secondary {
+  background-color: transparent;
+  color: var(--brand);
 }
 
-/* Card grids (What we do, Fresh on the rack) */
-.card-grid {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: var(--space-2);
-}
-
-.card-grid li {
+.button.secondary:hover,
+button.secondary:hover {
   background-color: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: var(--space-2);
-  max-width: none;
 }
 
-.card-grid h3 {
-  margin-bottom: var(--space-1);
-}
-
-.card-grid p:last-of-type {
-  margin-bottom: var(--space-1);
-}
-
-.card-grid img {
-  border-radius: 4px;
-  margin-bottom: var(--space-1);
-}
-
-/* Trust strip */
-.trust {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.trust li {
-  flex: 1 1 14rem;
-  padding: var(--space-2);
-  border-left: 4px solid var(--brand);
-  background-color: var(--card);
-  font-weight: 700;
-}
-
-/* Hours */
-address {
-  font-style: normal;
-  margin-bottom: var(--space-2);
-}
-
-dl {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: var(--space-1) var(--space-3);
-  margin: 0 0 var(--space-2);
-}
-
-dd {
-  margin: 0;
-  color: var(--muted);
-}
-
-/* ---------- 5. Navigation (element + descendant + pseudo-class) ---------- */
-nav ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.cta {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1);
 }
 
-/* Hide the nested Shop submenu visually until Milestone 2 adds a dropdown */
-nav ul ul {
-  display: none;
+/* Hero */
+.hero h1 {
+  max-width: 18ch;
 }
 
-nav a {
-  display: inline-block;
-  padding: 0.4em 0.75em;
-  color: var(--paper);
-  text-decoration: none;
+.hero img {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+
+/* Page intro */
+.page-intro p {
+  font-size: 1.1em;
+}
+
+/* Cards */
+.card {
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-2);
+}
+
+.card img {
+  width: 5rem;
+  margin-bottom: var(--space-1);
   border-radius: 4px;
-  border: 2px solid transparent;
 }
 
-nav a:hover {
-  background-color: var(--paper);
-  color: var(--brand);
+.card-grid.team .card img {
+  width: 100%;
+  max-width: 14rem;
 }
 
-nav a:focus-visible {
-  border-color: var(--paper);
-  background-color: var(--paper);
-  color: var(--brand);
+.card h3 {
+  margin-bottom: var(--space-1);
 }
 
-nav a[aria-current="page"] {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.25em;
+.card p:last-of-type {
+  margin-bottom: var(--space-1);
 }
 
-/* ---------- 6. Footer ---------- */
-.site-footer {
-  background-color: var(--ink);
+.card .role {
+  color: var(--muted);
+  font-weight: 700;
+  font-size: var(--fs-small);
+  margin-top: -0.5rem;
+}
+
+/* Trust list */
+.trust {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+}
+
+.trust li {
+  padding: var(--space-2);
+  border-left: 4px solid var(--brand);
+  background-color: var(--card);
+  max-width: none;
+}
+
+/* Callout + CTA band */
+.callout {
+  padding: var(--space-2);
+  background-color: var(--card);
+  border-left: 4px solid var(--gold);
+  max-width: none;
+}
+
+.cta-band {
+  background-color: var(--brand);
   color: var(--paper);
-  padding: var(--space-3) var(--space-3);
-  margin-top: var(--space-4);
-  font-size: 0.95rem;
+  border-radius: var(--radius);
+  padding: var(--space-3) var(--space-2) !important;
+  border-bottom: 0 !important;
+  margin-top: var(--space-3);
 }
 
-.site-footer p {
-  margin: 0 0 var(--space-1);
+.cta-band h2 {
+  color: var(--paper);
 }
 
-.site-footer nav ul {
-  margin: var(--space-1) 0 var(--space-2);
+.cta-band .button {
+  background-color: var(--paper);
+  border-color: var(--paper);
+  color: var(--brand);
 }
 
-/* ---------- 7. Forms & focus (Project A: contact page) ----------
-   Contrast added for this section (on --paper / --card):
-   --error  #a1261d on paper = 6.86:1, on card = 7.47:1
-   Focus ring is two-tone: 3px --ink outline (15.97:1 on paper) with
-   a 2px --paper halo (8.89:1 on the green header), so the indicator
-   clears the 3:1 non-text minimum (WCAG 1.4.11) on every background.
-   ---------------------------------------------------------------- */
-:root {
-  --error: #a1261d;
-  --focus: var(--ink);
+.cta-band .button:hover {
+  background-color: var(--line);
+  border-color: var(--line);
 }
 
-/* Global, obvious focus ring. Replaces the default outline rather
-   than removing it: 3px ink ring + 2px paper halo so it reads on
-   dark and light backgrounds alike. */
+/* Definition lists: hours, pricing, grading scale, FAQ */
+.hours,
+.pricing {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-1) var(--space-2);
+}
+
+.hours dd,
+.pricing dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+.pricing dt {
+  font-weight: 700;
+}
+
+.scale dt,
+.faq dt {
+  font-weight: 700;
+  color: var(--brand);
+  margin-top: var(--space-2);
+}
+
+.scale dd,
+.faq dd {
+  margin: 0.25rem 0 0;
+}
+
+/* Numbered steps (Trade-In) */
+.steps {
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+}
+
+.steps li {
+  counter-increment: step;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-2) var(--space-2) 4rem;
+  position: relative;
+  max-width: none;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: var(--space-2);
+  top: var(--space-2);
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background-color: var(--brand);
+  color: var(--paper);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.steps h3 {
+  margin-bottom: var(--space-1);
+}
+
+.two-lists ul {
+  padding-left: 1.2rem;
+}
+
+/* ---------- 7. Forms & focus ---------- */
+
+/* Global, obvious focus ring: 3px ink outline + 2px paper halo so it
+   is visible on the green header and the cream page alike. Never
+   removed without this replacement. */
 :focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
   box-shadow: 0 0 0 2px var(--paper);
 }
 
-/* Visually hidden but still announced by screen readers */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -334,25 +505,17 @@ nav a[aria-current="page"] {
   border: 0;
 }
 
-/* Contact info layout */
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: var(--space-3);
-}
-
-/* Form container */
 .contact-form form {
   max-width: 40rem;
 }
 
 fieldset {
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius);
   padding: var(--space-2) var(--space-2) var(--space-1);
   margin: 0 0 var(--space-3);
   background-color: var(--card);
-  min-width: 0; /* lets fieldsets shrink on phones */
+  min-width: 0;
 }
 
 legend {
@@ -396,14 +559,12 @@ textarea {
 }
 
 .hint {
-  font-size: 0.9rem;
+  font-size: var(--fs-small);
   color: var(--muted);
   margin: 0.35rem 0 0;
   max-width: none;
 }
 
-/* Built-in validation feedback — only after the user has interacted
-   (:user-invalid) so the page doesn't open covered in red. */
 input:user-invalid,
 select:user-invalid,
 textarea:user-invalid {
@@ -417,7 +578,6 @@ textarea:user-invalid + .hint {
   font-weight: 700;
 }
 
-/* Radio / checkbox groups: nested fieldset, lighter frame */
 .choice-group {
   border: 0;
   padding: 0;
@@ -449,34 +609,100 @@ textarea:user-invalid + .hint {
   margin: 0;
 }
 
-/* Buttons */
 .form-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1);
 }
 
-button {
-  font: inherit;
-  font-weight: 700;
-  padding: 0.65em 1.4em;
-  border-radius: 4px;
-  border: 2px solid var(--brand);
-  background-color: var(--brand);
-  color: var(--paper);
-  cursor: pointer;
+/* ---------- 8. Breakpoints (mobile-first) ---------- */
+
+/* ≥ 40rem (640px): tablets and up.
+   Nav becomes a horizontal row, two-column grids, side-by-side splits. */
+@media (min-width: 40rem) {
+  .site-header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .nav-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .site-header .phone {
+    margin-left: auto;
+  }
+
+  .card-grid,
+  .trust,
+  .steps,
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .split,
+  .visit {
+    grid-template-columns: 1fr auto;
+    gap: var(--space-3);
+  }
+
+  .visit {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .two-lists {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .side-icon {
+    width: 9rem;
+  }
+
+  main {
+    padding: var(--space-3);
+  }
 }
 
-button:hover {
-  background-color: var(--brand-dark);
-  border-color: var(--brand-dark);
-}
+/* ≥ 64rem (1024px): desktop.
+   Hero goes side-by-side, grids to 3–4 columns, type steps up. */
+@media (min-width: 64rem) {
+  :root {
+    --fs-base: 1.125rem;
+    --fs-h1: 2.75rem;
+    --fs-h2: 1.75rem;
+  }
 
-button.secondary {
-  background-color: transparent;
-  color: var(--brand);
-}
+  .hero {
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: var(--space-3);
+  }
 
-button.secondary:hover {
-  background-color: var(--paper);
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .card-grid.two {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .page-shop .card-grid,
+  .page-used-clubs .card-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .trust,
+  .steps,
+  .footer-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .nav-list {
+    gap: 0.5rem;
+  }
 }
