@@ -411,11 +411,20 @@ button.secondary:hover {
 }
 
 /* Definition lists: hours, pricing, grading scale, FAQ */
-.hours,
-.pricing {
+.hours {
   display: grid;
   grid-template-columns: max-content 1fr;
   gap: var(--space-1) var(--space-2);
+}
+
+.pricing {
+  display: grid;
+  grid-template-columns: 1fr;       /* stacked on phones */
+  gap: 0 var(--space-2);
+}
+
+.pricing dd {
+  margin-bottom: var(--space-1);
 }
 
 .hours dd,
@@ -661,6 +670,15 @@ textarea:user-invalid + .hint {
 
   .side-icon {
     width: 9rem;
+  }
+
+  .pricing {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-1) var(--space-2);
+  }
+
+  .pricing dd {
+    margin-bottom: 0;
   }
 
   main {
