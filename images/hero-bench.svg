@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="t"><title id="t">Illustration of the PWR repair bench: clubs on a pegboard, a shaft in the vise, a loft-and-lie gauge, and a bin of grips</title>
+<rect width="1200" height="600" fill="#f7f5f0"/>
+<rect y="420" width="1200" height="180" fill="#d9d4c7"/>
+<!-- pegboard -->
+<rect x="80" y="60" width="520" height="300" rx="8" fill="#e9e5db" stroke="#d9d4c7" stroke-width="4"/>
+<g fill="#d9d4c7"><circle cx="110" cy="90" r="4"/><circle cx="110" cy="130" r="4"/><circle cx="110" cy="170" r="4"/><circle cx="110" cy="210" r="4"/><circle cx="110" cy="250" r="4"/><circle cx="110" cy="290" r="4"/><circle cx="110" cy="330" r="4"/><circle cx="150" cy="90" r="4"/><circle cx="150" cy="130" r="4"/><circle cx="150" cy="170" r="4"/><circle cx="150" cy="210" r="4"/><circle cx="150" cy="250" r="4"/><circle cx="150" cy="290" r="4"/><circle cx="150" cy="330" r="4"/><circle cx="190" cy="90" r="4"/><circle cx="190" cy="130" r="4"/><circle cx="190" cy="170" r="4"/><circle cx="190" cy="210" r="4"/><circle cx="190" cy="250" r="4"/><circle cx="190" cy="290" r="4"/><circle cx="190" cy="330" r="4"/><circle cx="230" cy="90" r="4"/><circle cx="230" cy="130" r="4"/><circle cx="230" cy="170" r="4"/><circle cx="230" cy="210" r="4"/><circle cx="230" cy="250" r="4"/><circle cx="230" cy="290" r="4"/><circle cx="230" cy="330" r="4"/><circle cx="270" cy="90" r="4"/><circle cx="270" cy="130" r="4"/><circle cx="270" cy="170" r="4"/><circle cx="270" cy="210" r="4"/><circle cx="270" cy="250" r="4"/><circle cx="270" cy="290" r="4"/><circle cx="270" cy="330" r="4"/><circle cx="310" cy="90" r="4"/><circle cx="310" cy="130" r="4"/><circle cx="310" cy="170" r="4"/><circle cx="310" cy="210" r="4"/><circle cx="310" cy="250" r="4"/><circle cx="310" cy="290" r="4"/><circle cx="310" cy="330" r="4"/><circle cx="350" cy="90" r="4"/><circle cx="350" cy="130" r="4"/><circle cx="350" cy="170" r="4"/><circle cx="350" cy="210" r="4"/><circle cx="350" cy="250" r="4"/><circle cx="350" cy="290" r="4"/><circle cx="350" cy="330" r="4"/><circle cx="390" cy="90" r="4"/><circle cx="390" cy="130" r="4"/><circle cx="390" cy="170" r="4"/><circle cx="390" cy="210" r="4"/><circle cx="390" cy="250" r="4"/><circle cx="390" cy="290" r="4"/><circle cx="390" cy="330" r="4"/><circle cx="430" cy="90" r="4"/><circle cx="430" cy="130" r="4"/><circle cx="430" cy="170" r="4"/><circle cx="430" cy="210" r="4"/><circle cx="430" cy="250" r="4"/><circle cx="430" cy="290" r="4"/><circle cx="430" cy="330" r="4"/><circle cx="470" cy="90" r="4"/><circle cx="470" cy="130" r="4"/><circle cx="470" cy="170" r="4"/><circle cx="470" cy="210" r="4"/><circle cx="470" cy="250" r="4"/><circle cx="470" cy="290" r="4"/><circle cx="470" cy="330" r="4"/><circle cx="510" cy="90" r="4"/><circle cx="510" cy="130" r="4"/><circle cx="510" cy="170" r="4"/><circle cx="510" cy="210" r="4"/><circle cx="510" cy="250" r="4"/><circle cx="510" cy="290" r="4"/><circle cx="510" cy="330" r="4"/><circle cx="550" cy="90" r="4"/><circle cx="550" cy="130" r="4"/><circle cx="550" cy="170" r="4"/><circle cx="550" cy="210" r="4"/><circle cx="550" cy="250" r="4"/><circle cx="550" cy="290" r="4"/><circle cx="550" cy="330" r="4"/></g>
+<!-- hanging clubs on pegboard -->
+<g stroke="#4d4d4d" stroke-width="6" stroke-linecap="round">
+  <line x1="160" y1="90" x2="160" y2="300"/><line x1="230" y1="90" x2="230" y2="310"/>
+  <line x1="300" y1="90" x2="300" y2="290"/><line x1="370" y1="90" x2="370" y2="305"/>
+</g>
+<g fill="#1a1a1a">
+  <path d="M140 300 h40 v18 h-52 z"/><path d="M212 310 h40 v18 h-52 z"/>
+  <path d="M282 290 h40 v18 h-52 z"/><path d="M352 305 h40 v18 h-52 z"/>
+</g>
+<!-- bench -->
+<rect x="60" y="400" width="700" height="40" rx="6" fill="#8a6b3e"/>
+<rect x="90" y="440" width="30" height="140" fill="#6d5431"/><rect x="700" y="440" width="30" height="140" fill="#6d5431"/>
+<!-- vise -->
+<rect x="420" y="360" width="90" height="40" rx="6" fill="#4d4d4d"/><rect x="455" y="340" width="20" height="24" fill="#1a1a1a"/>
+<!-- shaft in vise -->
+<line x1="150" y1="352" x2="900" y2="352" stroke="#1a1a1a" stroke-width="8" stroke-linecap="round"/>
+<path d="M880 340 l60 -8 l20 20 l-10 26 l-60 -8 z" fill="#1f4d33"/>
+<!-- loft & lie gauge -->
+<rect x="820" y="420" width="260" height="20" fill="#4d4d4d"/><rect x="930" y="300" width="18" height="140" fill="#4d4d4d"/>
+<circle cx="939" cy="300" r="34" fill="#f7f5f0" stroke="#1f4d33" stroke-width="8"/>
+<line x1="939" y1="300" x2="958" y2="276" stroke="#1f4d33" stroke-width="6" stroke-linecap="round"/>
+<!-- grips bin -->
+<rect x="640" y="340" width="150" height="60" rx="6" fill="#1f4d33"/>
+<g fill="#f7f5f0"><rect x="655" y="330" width="14" height="60" rx="7"/><rect x="680" y="325" width="14" height="60" rx="7"/><rect x="705" y="333" width="14" height="60" rx="7"/><rect x="730" y="328" width="14" height="60" rx="7"/><rect x="755" y="334" width="14" height="60" rx="7"/></g>
+<!-- jaguar on wall -->
+<g transform="translate(980 80)"><rect width="140" height="140" rx="25.2" fill="#1f4d33"/><g transform="translate(70.0 70.0) scale(0.875)" fill="#f7f5f0"><polygon points="-56,-44 -30,-10 -62,10 -40,48 0,62 40,48 62,10 30,-10 56,-44 22,-26 0,-30 -22,-26"/><polygon points="-26,-2 -8,6 -26,14" fill="#1f4d33"/><polygon points="26,-2 8,6 26,14" fill="#1f4d33"/><polygon points="-8,30 8,30 0,40" fill="#1f4d33"/><rect x="-2" y="38" width="4" height="10" fill="#1f4d33"/></g></g>
+</svg>
