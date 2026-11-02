@@ -1,0 +1,13 @@
+root -> 200 Golf Clubs, Fittings & Repairs in St. Augustine, FL — PWR Golf Co.
+index.html       HTTP 200  images 7/7 ok  css applied: True
+shop.html        HTTP 200  images 7/7 ok  css applied: True
+used-clubs.html  HTTP 200  images 7/7 ok  css applied: True
+pwr-finds.html   HTTP 200  images 3/3 ok  css applied: True
+services.html    HTTP 200  images 4/4 ok  css applied: True
+trade-in.html    HTTP 200  images 2/2 ok  css applied: True
+about.html       HTTP 200  images 6/6 ok  css applied: True
+contact.html     HTTP 200  images 3/3 ok  css applied: True
+nav clicks tested: 96
+
+failed network requests: none
+PROBLEMS: none
