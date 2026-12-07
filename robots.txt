@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://colton3powers-afk.github.io/pwr-golf-site/sitemap.xml

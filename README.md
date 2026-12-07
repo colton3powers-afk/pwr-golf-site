@@ -1,46 +1,69 @@
-# PWR Golf Co. — Capstone Website
+# PWR Golf Co. — Website
 
-**Student:** Colton Powers · **Milestone 2:** Responsive Multi-Page Build
-**Live prototype (separate build):** https://pwrgolf.us · **This site:** not yet published (Milestone 3)
+**Live site:** https://colton3powers-afk.github.io/pwr-golf-site/
+**Repository:** https://github.com/colton3powers-afk/pwr-golf-site
+**Built by:** Colton Powers · Course Web Project capstone, Fall 2026
 
-## Pages (8)
+## What it is
 
-| File | Page | In main nav |
-|------|------|-------------|
-| `index.html` | Home | yes |
-| `shop.html` | Shop | yes |
-| `used-clubs.html` | Used Clubs (nested under Shop in the site map) | yes |
-| `pwr-finds.html` | PWR Finds (nested under Shop in the site map) | yes |
-| `services.html` | Fittings & Repair (`#fittings`, `#repair` anchors) | yes |
-| `trade-in.html` | Trade-In | yes |
-| `about.html` | About | yes |
-| `contact.html` | Contact & Hours (accessible form from Project A) | yes |
+The website for **PWR Golf Co.**, a family-owned golf shop at 1140 Industry Loop, Unit C, St. Augustine, Florida. The shop buys, sells, builds, and fits golf clubs: new and pre-owned clubs (every used club graded 1–10), launch-monitor fittings, a repair bench, and trade-ins that pay 20% more in store credit.
 
-Every page shares an identical header, nav, and footer and links to the single stylesheet `css/styles.css`. The current page is marked with `aria-current="page"` and a darker, underlined nav pill.
+## Who it's for
 
-## Design note (write-up)
+Recreational and league golfers in St. Johns County and the Jacksonville area who want to know three things fast: what's in stock, what a fitting or repair costs, and whether the shop is open right now. Second audience: golfers cleaning out a garage who want to know what their old clubs are worth.
 
-**Palette** — defined as custom properties at the top of `css/styles.css`: jaguar green `--brand #1f4d33` for the header, buttons, and headings; `--brand-dark #14331f` for hover states; `--ink #1a1a1a` for text and the footer; `--paper #f7f5f0` for the page background; `--card #ffffff` for raised cards; `--line #d9d4c7` for rules; and a gold accent `--gold #b88a1e` reserved for PWR Finds. Every text/background pair is at or above 7.5:1 contrast (ratios are listed in the stylesheet comment).
+## Pages
 
-**Type** — a system Helvetica/Arial stack (`--font`), chosen so the site loads no web fonts and renders the same on the shop's old counter PC as on a phone. The scale is three tokens: body `--fs-base` 17px with a 1.55 line-height, `--fs-h2` 24px, `--fs-h1` 32px. At the desktop breakpoint the tokens step up to 18 / 28 / 44px. Running text is capped at `65ch`.
+| Page | File |
+|------|------|
+| Home | `index.html` |
+| Shop | `shop.html` |
+| Used Clubs | `used-clubs.html` |
+| PWR Finds | `pwr-finds.html` |
+| Fittings & Repair | `services.html` |
+| Trade-In | `trade-in.html` |
+| About | `about.html` |
+| Contact & Hours (form) | `contact.html` |
 
-**Breakpoints and where the layout changes** — the stylesheet is mobile-first: the base rules give a stacked header (brand, then a vertical nav list, then the phone number) and every grid is one column. At `@media (min-width: 40rem)` (640px) the nav becomes a Flexbox row, the phone number floats right, card grids and the footer go to two columns, and "split" sections (hours + map, fitting text + icon) go side by side. At `@media (min-width: 64rem)` (1024px) the hero becomes a two-column Grid with the illustration beside the heading, card grids go to three columns (four on Shop and Used Clubs), the trust strip and trade-in steps go to three across, and the type tokens step up. Layout is CSS Grid for content areas and Flexbox for the nav, buttons, and footer links.
+## Run it locally
 
-**Images** — all 17 images are original SVG graphics (logo mark, bench illustration, category icons, team monograms, map card, grading scale), 76 KB in total, each with `width`/`height` to prevent layout shift and descriptive `alt` (or `alt=""` where decorative). Photographs of the shop and team will replace the illustration and monograms before Milestone 3; because the files keep their names, that swap touches no HTML.
+No build step is needed to *view* the site — it's plain HTML, CSS, and one small JavaScript file.
 
-**Validation** — all eight pages and the stylesheet pass the Nu Html Checker with zero errors (`build/validation/m2-nu-result.txt`; screenshot `build/validation/m2-validator-index.png`). Pages were checked for horizontal overflow at 390, 768, and 1280px.
-
-## Project layout
-
-```
-/               the eight .html pages
-/css/styles.css the only stylesheet
-/images/        17 optimized SVGs
-/build/         planning docs (Milestone 1), the page generator
-                (make_pages.py + pages.py) that stamps the shared
-                header/nav/footer into every page, and validation output
+```bash
+git clone https://github.com/colton3powers-afk/pwr-golf-site.git
+cd pwr-golf-site
+python3 -m http.server 8000
 ```
 
-## Still to do for Milestone 3
+Then open http://localhost:8000 in a browser. (Opening `index.html` by double-clicking also works, but a local server behaves more like the live host.)
 
-Publish to GitHub Pages; replace the illustration and team monograms with photos; put the real Formspree form ID into `contact.html`; confirm the phone number (the current one is a placeholder) and whether the email stays `@pwrgolf.co`; add Open Graph tags and a `sitemap.xml`.
+### Editing pages
+
+The shared header, nav, footer, and every page's `<head>` (title, description, Open Graph tags) are generated so they can never drift between pages:
+
+- page content → `build/pages.py`
+- titles, descriptions, site URL, Formspree form ID → `build/seo.py`
+- then run `python3 build/make_pages.py` from the project root to regenerate all eight pages, `sitemap.xml`, and `robots.txt`.
+
+The build refuses to write a page with more than one `<h1>`, any inline style, a title outside 50–60 characters, or a description outside 150–160.
+
+## How it's built
+
+- **HTML:** semantic landmarks (`header`, `nav`, `main`, `section`, `article`, `footer`), one `<h1>` per page, `lang="en"`.
+- **CSS:** one stylesheet, `css/styles.css`. Design tokens in `:root` (jaguar green `#1f4d33`, ink `#1a1a1a`, paper `#f7f5f0`), the system UI font stack (SF Pro on Apple devices, Segoe UI on Windows), mobile-first with breakpoints at `40rem` and `64rem` using Flexbox and Grid.
+- **Images:** 18 optimized files (17 SVG illustrations + a 1200×630 PNG share card), 92 KB total, all with `width`/`height` and alt text.
+- **Navigation:** on phones the nav folds behind a Menu button (`js/nav.js`, `aria-expanded`, Escape to close). A one-line script marks the page before first paint so the menu never jumps; with JavaScript off, the full nav shows instead.
+- **Form:** `contact.html` posts to Formspree. `js/contact-form.js` sends it in the background and shows the result on the page in a `role="status"` region; without JavaScript it still submits normally.
+- **SEO:** unique titles and descriptions, canonical links, Open Graph + Twitter card tags on every page, `sitemap.xml`, `robots.txt`.
+- **Hosting:** GitHub Pages from the `main` branch root, HTTPS by default, `.nojekyll` so files are served as-is.
+
+## Quality checks
+
+- Nu Html Checker: 0 errors on all 8 pages and the stylesheet (`build/validation/m3-nu-result.txt`)
+- Lighthouse: 100 / 100 / 100 / 100 on all 8 pages after fixes (`build/validation/lighthouse/`)
+- Every page, image, and nav link tested from a served copy (`build/validation/m3-visitor-test.txt`)
+- Keyboard-only test of the form, including validation, success, and error states
+
+## Project history
+
+Planning documents from Milestone 1 (proposal, site map, wireframes, content inventory) are in `build/docs`, `build/diagrams`, and `build/wireframes`. The Git history runs from the first proposal draft to launch.
